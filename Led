@@ -1,0 +1,19 @@
+#include <reg51.h>
+void delay(void)
+{		unsigned int i, j;	// Variables for software delay for(i = 0; i < 500; i++)		// Outer delay loop
+for(j = 0; j < 100; j++);	// Inner delay loop
+}
+void main(void)
+{		unsigned char count;	// Variable for counter while(1)
+{ P1 = 0xFF;		// Flashing: LEDs ON delay();	// Wait
+P1 = 0x00;	// Flashing: LEDs OFF
+delay();	// Wait
+for(count = 0; count <= 0xFF; count++)
+{ P1 = count;		// Display binary counter delay();	// Wait
+if(count == 0xFF) break;	// Avoid unsigned wraparound
+}
+P1 = 0x25;	// Example BCD value: 25 delay();
+P1 = 0xA5;	// Example hexadecimal value delay();
+}
+}
+
