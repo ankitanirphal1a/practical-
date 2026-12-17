@@ -1,0 +1,42 @@
+module siso(
+input clk,
+input reset,
+input sin,
+output sout
+);
+reg [3:0] q;
+always @(posedge clk)
+begin
+if(reset)
+q <= 4'b0000;
+else
+q <= {q[2:0], sin};
+end
+assign sout = q[3];
+endmodule
+TEST BENCH CODE
+`timescale 1ns/1ps
+module tb_siso;
+reg clk, reset, sin;
+wire sout;
+siso uut(clk, reset, sin, sout);
+initial
+begin
+clk = 0;
+forever #5 clk = ~clk;
+end
+initial
+begin
+reset = 1;
+sin = 0;
+#10;
+reset = 0;
+sin = 1; #10;
+sin = 0; #10;
+sin = 1; #10;
+sin = 1; #10;
+sin = 0; #10;
+sin = 0; #10;
+$finish;
+end
+endmodule
