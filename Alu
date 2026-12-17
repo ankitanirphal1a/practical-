@@ -1,0 +1,34 @@
+VERILOG CODE
+module alu4bit(
+input [3:0] a, b,
+input [1:0] sel,
+output reg [3:0] y
+);
+always @(*)
+begin
+case(sel)
+2'b00: y = a + b;
+2'b01: y = a - b;
+2'b10: y = a & b;
+2'b11: y = a | b;
+endcase
+end
+endmodule
+TEST BENCH CODE
+`timescale 1ns/1ps
+module tb_alu4bit;
+reg [3:0] a, b;
+reg [1:0] sel;
+wire [3:0] y;
+alu4bit uut(a, b, sel, y);
+initial
+begin
+a = 4'b1010;
+b = 4'b0101;
+sel = 2'b00; #10;
+sel = 2'b01; #10;
+sel = 2'b10; #10;
+sel = 2'b11; #10;
+$finish;
+end
+endmodule
