@@ -1,0 +1,17 @@
+#include <LPC214x.h>
+void rtc_init(void)
+{ CCR = 0x02;		// Reset RTC SEC = 0;	// Set seconds
+MIN = 30;	// Set minutes
+HOUR = 10;	// Set hours
+DOM = 17;	// Set day
+MONTH = 9;	// Set month
+YEAR = 2026;	// Set year
+CCR = 0x01;	// Enable RTC
+}
+int main(void)
+{ rtc_init();	// Initialize RTC while(1)
+{	/* Read SEC, MIN, HOUR, DOM, MONTH and YEAR and display them using LCD */
+}
+}
+
+
