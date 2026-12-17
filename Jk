@@ -1,0 +1,70 @@
+JK Flip-Flop
+Verilog Code
+module jk_ff(
+input j, k, clk,
+output reg q
+);
+always @(posedge clk)
+begin
+case ({j,k})
+2'b00: q <= q; // No change
+2'b01: q <= 0; // Reset
+2'b10: q <= 1; // Set
+2'b11: q <= ~q; // Toggle
+endcase
+end
+endmodule
+TEST BENCH CODE
+`timescale 1ns/1ps
+module tb_jk_ff;
+reg j, k, clk;
+wire q;
+jk_ff uut(j, k, clk, q);
+initial
+begin
+clk = 0;
+forever #5 clk = ~clk;
+end
+initial
+begin
+j=0; k=0; #10;
+j=0; k=1; #10;
+j=1; k=0; #10;
+j=1; k=1; #20;
+$finish;
+end
+endmodule
+
+T Flip-Flop
+Verilog Code
+module t_ff(
+input t, clk,
+output reg q
+);
+always @(posedge clk)
+begin
+if(t)
+q <= ~q;
+else
+q <= q;
+end
+endmodule
+TEST BENCH CODE
+`timescale 1ns/1ps
+module tb_t_ff;
+reg t, clk;
+wire q;
+t_ff uut(t, clk, q);
+initial
+begin
+clk = 0;
+forever #5 clk = ~clk;
+end
+initial
+begin
+t = 0; #10;
+t = 1; #30;
+t = 0; #10;
+$finish;
+end
+endmodul
