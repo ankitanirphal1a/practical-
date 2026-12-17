@@ -1,0 +1,23 @@
+#include <reg51.h>
+void timer0_delay(void)
+{ TH0 = 0xFC;	// Load Timer0 high byte
+TL0 = 0x66;	// Load Timer0 low byte
+TR0 = 1;	// Start Timer0
+while(TF0 == 0);	// Wait for overflow
+TR0 = 0;	/ Stop Timer0
+TF0 = 0;	// Clear overflow flag
+}
+void main(void)
+{ unsigned char code step[4] =
+{
+0x09, 0x0C, 0x06, 0x03	// Full-step sequence
+}
+unsigned char i;
+TMOD = 0x01;	// Timer0 Mode 1 while(1)
+{
+for(i = 0; i < 4; i++)
+{		P1 = step[i];	// Energize motor coils timer0_delay();		// Timer-based delay
+}
+}
+}
+
